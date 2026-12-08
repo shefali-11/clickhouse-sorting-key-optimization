@@ -53,4 +53,25 @@ That is about 2.84 times faster in this test. Individual timings varied between 
 
 ## What I learned
 
-The
+The order of columns in a MergeTree sorting key matters.
+
+Putting `processing_date` first helped ClickHouse use the primary index for the date filter and skip granules that did not match.
+
+However, this key is designed around date-based queries. Queries filtering mainly by organization and customer may benefit more from the original sorting key.
+
+The sorting key should therefore be selected based on the queries the application runs most often.
+
+## Project files
+
+- `scripts/` – Python scripts for generating data and running pipeline steps.
+- `sql/` – SQL used for the sorting key comparison and benchmark queries.
+- `reports/` – Benchmark results and observations.
+- `clickhouse-medallion-warehouse/` – ClickHouse and related project configuration.
+
+## Tools used
+
+- ClickHouse
+- MergeTree
+- SQL
+- Docker
+- Python
